@@ -1,0 +1,34 @@
+```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	read_email(read_email)
+	classify_intent(classify_intent)
+	search_documentation(search_documentation)
+	bug_tracking(bug_tracking)
+	draft_response(draft_response)
+	human_review(human_review)
+	send_reply(send_reply)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> read_email;
+	bug_tracking -.-> draft_response;
+	classify_intent -.-> bug_tracking;
+	classify_intent -.-> draft_response;
+	classify_intent -.-> human_review;
+	classify_intent -.-> search_documentation;
+	draft_response -.-> human_review;
+	draft_response -.-> send_reply;
+	human_review -.-> __end__;
+	human_review -.-> send_reply;
+	read_email --> classify_intent;
+	search_documentation -.-> draft_response;
+	send_reply --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+```
